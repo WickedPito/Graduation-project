@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wst.dao.IndexDao">
+  
+    <select id="getList" resultType="com.wst.entity.Chongwu">
+        SELECT * FROM chongwu
+    </select>
+    <select id="selectByid" resultType="com.wst.entity.Chongwu">
+        SELECT * FROM chongwu where id=#{id}
+    </select>
+    <select id="getMyList" resultType="com.wst.entity.Orders">
+        SELECT * FROM orders where username=#{username}
+    </select>
+    <select id="getMyListf" resultType="com.wst.entity.Orders">
+        SELECT * FROM orders where publisher=#{username}
+    </select>
+    <select id="mypet" resultType="com.wst.entity.Chongwu">
+        SELECT * FROM chongwu where username=#{username}
+    </select>
+    <select id="info" resultType="com.wst.entity.Info">
+        SELECT * FROM info
+    </select>
+    <select id="rescue" resultType="com.wst.entity.User">
+        SELECT * FROM USER where city=#{city} and role='rescue'
+    </select>
+     <select id="hospital" resultType="com.wst.entity.User">
+        SELECT * FROM USER where role='hospital'
+    </select>
+    <select id="atiyan" resultType="com.wst.entity.Tiyan">
+        SELECT * FROM tiyan
+    </select>
+    <select id="selectorder" resultType="com.wst.entity.Orders">
+        SELECT * FROM orders where id=#{id}
+    </select>
+    <select id="aList" resultType="com.wst.entity.Orders">
+        SELECT * FROM orders
+    </select>
+    
+    <insert id="addorders" parameterType="com.wst.entity.Orders"> 
+        insert into orders(username,petname,age,publisher,phone,city)  
+             values(#{username},#{petname},#{age},#{publisher},#{phone},#{city})  
+    </insert>
+    <insert id="addpet" parameterType="com.wst.entity.Chongwu"> 
+        insert into chongwu(username,name,age,introduce,chandi,img)  
+             values(#{username},#{name},#{age},#{introduce},#{chandi},#{img})  
+    </insert>
+    <insert id="addinfo" parameterType="com.wst.entity.Info"> 
+        insert into info(description,img)  
+             values(#{description},#{img})  
+    </insert>
+    <insert id="addtiyan" parameterType="com.wst.entity.Tiyan"> 
+        insert into tiyan(content)  
+             values(#{content})  
+    </insert>
+    
+    <update id="updorder" parameterType="com.wst.entity.Orders" >
+        update orders set username=#{username},petname=#{petname},age=#{age},
+        publisher=#{publisher},phone=#{phone},city=#{city}
+         where id=#{id}
+    </update>
+    
+    <delete id="delorder" parameterType="int">
+        delete from orders where id=#{id}
+    </delete>
+    <delete id="delpet" parameterType="int">
+        delete from chongwu where id=#{id}
+    </delete>
+    <delete id="deleteuser" parameterType="int">
+        delete from user where id=#{id}
+    </delete>
+    <delete id="adelinfo" parameterType="int">
+        delete from info where id=#{id}
+    </delete>
+    <delete id="adeltiyan" parameterType="int">
+        delete from tiyan where id=#{id}
+    </delete>
+    
+</mapper>

@@ -1,0 +1,3 @@
+function ts(){
+	alert(" d");
+}

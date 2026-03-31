@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wst.dao.UserDao">
+    <select id="getAll" resultType="com.wst.entity.User">
+        SELECT * FROM USER
+    </select>
+     
+    <select id="selectById" parameterType="string" resultType="com.wst.entity.User">
+        SELECT * FROM USER where username = #{id}
+    </select>
+    
+    <select id="selectAdmin" parameterType="string" resultType="com.wst.entity.Admin">
+        SELECT * FROM admin where username = #{username}
+    </select>
+    <delete id="deleteById" parameterType="string">
+        delete from user where user_Id=#{id}
+    </delete>  
+     
+    <insert id="addUser" parameterType="com.wst.entity.User"> 
+        insert into user(username,password,phone,name,introduce,city,role)  
+             values(#{username},#{password},#{phone},#{name},#{introduce},#{city},#{role})  
+    </insert>
+    <insert id="addAdmin" parameterType="com.wst.entity.Admin"> 
+        insert into admin(username,password,phone)  
+             values(#{username},#{password},#{phone})  
+    </insert>
+    <update id="updateUser" parameterType="com.wst.entity.User" >
+        update user set username=#{username},password=#{password},phone=#{phone}
+         where id=#{id}
+    </update>
+    
+    <update id="updateAdmin" parameterType="com.wst.entity.Admin" >
+        update admin set password=#{password},phone=#{phone}
+         where username=#{username}
+    </update>
+</mapper>
